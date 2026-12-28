@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* fonts */
+  --font-oswald: var(--font-oswald);
+  --font-roboto: var(--font-roboto);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* screens: sm, md and lg already match the video */
+  --breakpoint-xl: 75rem; /* 1200px */
+  --breakpoint-2xl: initial;
+
+  /* colors */
+  --color-primary: #333;
+  --color-primary-100: #484848;
+  --color-primary-200: #151515;
+  --color-primary-300: #111;
+  --color-accent: #d4000d;
+
+  /* background images */
+  --background-image-hero: url("/assets/img/hero/bg.png");
+  --background-image-membership: url("/assets/img/membership/bg.jpg");
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 15px;
+
+  @media (width >= 75rem) {
+    max-width: min(78vw, 87.5rem);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    @apply font-roboto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-oswald font-bold uppercase;
+  }
+
+  .h1 {
+    @apply text-white text-[clamp(3rem,14vw,4.5rem)] lg:text-[clamp(4rem,min(7vw,14vh),8rem)] leading-none tracking-[-1px] lg:tracking-[-3px];
+  }
+
+  .h2 {
+    @apply text-[36px];
+  }
+
+  .h3 {
+    @apply text-[32px];
+  }
+
+  .h4 {
+    @apply text-[26px];
+  }
+
+  .h5 {
+    @apply text-[22px];
+  }
+}
+
+.active {
+  @apply text-accent;
+}
+
+/* swiper pagination styles */
+.swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet,
+.swiper-horizontal.swiper-pagination-bullets .swiper-pagination-bullet {
+  @apply bg-accent;
 }
