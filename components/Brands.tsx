@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 
 const brandImages = [
   {
@@ -28,7 +28,7 @@ const brandImages = [
 ];
 
 // variants
-const brandContainerVariant = {
+const brandContainerVariant: Variants = {
   hidden: {
     opacity: 0,
   },
@@ -42,12 +42,13 @@ const brandContainerVariant = {
   },
 };
 
-const brandItem = {
+const brandItem: Variants = {
   hidden: {
     y: 20,
     opacity: 0,
   },
   show: {
+    y: 0,
     opacity: 1,
     transition: {
       duration: 0.5,
@@ -76,7 +77,7 @@ const Brands = () => {
                     src={img.src}
                     width={204}
                     height={106}
-                    alt=""
+                    alt={`Partner brand ${index + 1}`}
                   />
                 </Link>
               </motion.div>

@@ -4,7 +4,7 @@ import CountUp from "react-countup";
 import { FaBriefcase, FaClock, FaTrophy } from "react-icons/fa";
 import { ImUsers } from "react-icons/im";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 
 const stats = [
@@ -31,7 +31,7 @@ const stats = [
 ];
 
 // animation
-const statsContainerVariant = {
+const statsContainerVariant: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -43,7 +43,7 @@ const statsContainerVariant = {
   },
 };
 
-const statsItem = {
+const statsItem: Variants = {
   hidden: { y: 20, opacity: 0 },
   show: {
     y: 0,
@@ -63,6 +63,7 @@ const Achievements = () => {
     <section>
       <div className="container mx-auto">
         <motion.div
+          ref={ref}
           variants={statsContainerVariant}
           initial="hidden"
           whileInView="show"
@@ -79,10 +80,7 @@ const Achievements = () => {
                 {/* circle outer */}
                 <div className="border border-accent/90 w-[140px] h-[140px] mx-auto rounded-full p-1 mb-6">
                   {/* circle inner & count number */}
-                  <div
-                    ref={ref}
-                    className="border border-accent/30 w-full h-full flex items-center justify-center text-5xl rounded-full"
-                  >
+                  <div className="border border-accent/30 w-full h-full flex items-center justify-center text-5xl rounded-full">
                     {isInView && (
                       <CountUp start={0} end={item.number} duration={6} />
                     )}
